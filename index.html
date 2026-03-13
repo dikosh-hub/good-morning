@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей Жаным</title>
+    <!-- Подключаем красивые шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #121212 0%, #000000 100%);
+            color: white;
+            overflow: hidden;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Экран входа */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        #overlay p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            animation: pulse 2.5s infinite;
+        }
+
+        .content {
+            display: none;
+            z-index: 1;
+            padding: 20px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        /* Верхний украшенный текст */
+        .morning-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Главная фраза */
+        .main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            /* Эффект градиента на буквах */
+            background: linear-gradient(180deg, #ffffff 0%, #444444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Плавное движение */
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; filter: blur(20px); }
+            to { opacity: 1; filter: blur(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Адаптация под телефон */
+        @media (max-width: 768px) {
+            .morning-text { font-size: 1.2rem; }
+            .main-title { font-size: 2.2rem; letter-spacing: 0; }
+        }
+
+        /* Фоновый дым/туман */
+        .bg-vibe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startVibe()">
+        <p>Открыть послание...</p>
+    </div>
+
+    <div class="bg-vibe"></div>
+
+    <div class="content" id="site-content">
+        <p class="morning-text">
+            Доброе утро жанымка, желаю тебе <br> 
+            с утра хорошего дня...
+        </p>
+        
+        <h1 class="main-title">жан ты просто <br> ахуенааааааааааааааа</h1>
+    </div>
+
+    <!-- Музыка -->
+    <audio id="myaudio" loop>
+        <source src="misic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startVibe() {
+            document.getElementById('overlay').style.transition = 'opacity 1.5s ease';
+            document.getElementById('overlay').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('site-content').style.display = 'block';
+                
+                var audio = document.getElementById("myaudio");
+                audio.volume = 0.4;
+                audio.play();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
